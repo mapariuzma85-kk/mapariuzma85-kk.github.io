@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Uzma Mapari — Digital Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --cream-dark: #ece5d6;
+    --sage: #8a9e85;
+    --sage-light: #b5c9b1;
+    --sage-dark: #5c7a57;
+    --charcoal: #2a2a2a;
+    --warm-gray: #6b6560;
+    --accent: #c17f4a;
+    --accent-light: #e8c9a0;
+    --white: #fafaf8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--sage-dark);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--sage);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 1.4rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100;
+    background: transparent;
+    mix-blend-mode: normal;
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--sage-dark);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--sage-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--sage-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 340px; height: 340px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+
+  .hero-divider {
+    width: 48px; height: 1px;
+    background: var(--sage-light);
+    margin: 2rem 0;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-role {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-contact {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .hero-contact a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--sage-light);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.3s;
+  }
+  .hero-contact a:hover { color: var(--accent-light); }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 3.5rem 4rem 4rem;
+    position: relative;
+  }
+
+  .hero-about-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-about-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--charcoal);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.95s forwards;
+  }
+  .hero-stat {
+    padding: 1.3rem 1rem;
+    background: var(--cream-dark);
+    border-top: 2px solid var(--sage-light);
+  }
+  .hero-stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--sage-dark);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-top: 0.4rem;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--charcoal);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--cream-dark);
+    padding: 0 2.5rem;
+  }
+  .marquee-dot {
+    color: var(--accent);
+    padding: 0 0.2rem;
+  }
+
+  /* MAIN SECTIONS */
+  main { padding-bottom: 6rem; }
+
+  .section {
+    padding: 5rem 3.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .section-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--sage);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    color: var(--charcoal);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--cream-dark);
+  }
+
+  /* EXPERIENCE */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--cream-dark);
+  }
+
+  .exp-card {
+    background: var(--cream);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .exp-card:hover { background: var(--white); }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--sage-dark);
+    transition: width 0.5s ease;
+  }
+  .exp-card:hover::before { width: 100%; }
+
+  .exp-company {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.6rem;
+  }
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 1.4rem;
+  }
+  .exp-duties {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .exp-duties li {
+    font-size: 0.83rem;
+    color: var(--warm-gray);
+    line-height: 1.6;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-duties li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--sage-light);
+    font-size: 0.75rem;
+  }
+
+  /* SKILLS */
+  .skills-section { background: var(--charcoal); }
+  .skills-section .section-title { color: var(--cream); }
+  .skills-section .section-number { color: var(--sage-light); }
+  .skills-section .section-line { background: rgba(255,255,255,0.08); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .skill-block {
+    background: var(--charcoal);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .skill-block:hover { background: #333; }
+
+  .skill-category {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 1.2rem;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .skill-tag {
+    font-size: 0.78rem;
+    color: var(--cream-dark);
+    background: rgba(255,255,255,0.05);
+    padding: 0.35rem 0.8rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .skill-block:hover .skill-tag {
+    border-color: var(--sage-light);
+    color: var(--white);
+  }
+
+  /* TOOLS */
+  .tools-row {
+    display: flex;
+    gap: 0;
+    margin-top: 1.5px;
+    background: rgba(255,255,255,0.05);
+  }
+  .tool-pill {
+    flex: 1;
+    padding: 1.5rem;
+    background: var(--charcoal);
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    transition: all 0.3s;
+    border-right: 1px solid rgba(255,255,255,0.05);
+    cursor: default;
+  }
+  .tool-pill:last-child { border-right: none; }
+  .tool-pill:hover { background: var(--sage-dark); color: var(--white); }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--cream-dark);
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .edu-left {}
+  .edu-degree-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.3;
+  }
+  .edu-uni {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+  }
+  .edu-right {}
+  .edu-courses-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1rem;
+  }
+  .edu-courses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .edu-course {
+    font-size: 0.78rem;
+    color: var(--charcoal);
+    background: var(--cream);
+    border: 1px solid var(--sage-light);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+  }
+
+  /* LANGUAGES */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--cream-dark);
+  }
+  .lang-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .lang-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--charcoal);
+  }
+  .lang-level {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-top: 0.5rem;
+  }
+  .lang-bar {
+    width: 100%; height: 2px;
+    background: var(--cream-dark);
+    margin-top: 1rem;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .lang-fill {
+    height: 100%;
+    background: var(--sage-dark);
+    border-radius: 1px;
+    animation: barGrow 1.2s ease forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--sage-dark);
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--white);
+  }
+  .footer-cta {
+    display: flex;
+    gap: 1rem;
+  }
+  .footer-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    text-decoration: none;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--sage-light);
+    transition: all 0.3s;
+  }
+  .footer-link:hover {
+    background: var(--white);
+    color: var(--sage-dark);
+    border-color: var(--white);
+  }
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.08em;
+    width: 100%;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes barGrow {
+    to { transform: scaleX(1); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 1.8rem 2.5rem; min-height: 55vh; }
+    .hero-right { padding: 3rem 1.8rem; }
+    .hero-stat-row { grid-template-columns: repeat(3, 1fr); }
+    .section { padding: 3.5rem 1.5rem; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .tools-row { flex-wrap: wrap; }
+    .tool-pill { flex-basis: 50%; }
+    .edu-card { grid-template-columns: 1fr; gap: 2rem; }
+    .lang-grid { grid-template-columns: 1fr; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Uzma Mapari</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Digital Portfolio · Mumbai, India</div>
+    <h1 class="hero-name">Uzma<br/><em>Mapari</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-role">
+      Content Writer<br/>
+      Social Media Executive<br/>
+      Digital Content Creator
+    </p>
+    <div class="hero-contact" id="contact">
+      <a href="tel:+919820789330">+91 98207 89330</a>
+      <a href="mailto:mapariuzma85@gmail.com">mapariuzma85@gmail.com</a>
+      <a href="#">Mumbai, Maharashtra</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-about-label">About Me</div>
+    <p class="hero-about-text">
+      I craft content that actually gets read —
+      articles, captions, scripts, and campaigns 
+      built for real audiences. Over a year of 
+      hands-on experience across writing, editing, 
+      and social media. I work fast, care about 
+      quality, and don't let anything go live with 
+      an error.
+    </p>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hero-stat-number">1+</div>
+        <div class="hero-stat-label">Years Exp</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">3+</div>
+        <div class="hero-stat-label">Niches</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">3</div>
+        <div class="hero-stat-label">Languages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Content Writing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Social Media Management</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Reel Ideation</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Caption Writing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Copy Editing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Short-Form Video</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Digital Marketing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Brand Communication</span><span class="marquee-dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Content Writing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Social Media Management</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Reel Ideation</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Caption Writing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Copy Editing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Short-Form Video</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Digital Marketing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Brand Communication</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<main>
+  <div class="section" id="experience">
+    <div class="section-header reveal">
+      <span class="section-number">01</span>
+      <h2 class="section-title">Work Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-grid reveal">
+      <div class="exp-card">
+        <div class="exp-company">Real Estate Company · Mumbai</div>
+        <div class="exp-role">Content Writer &amp;<br/>Social Media Executive</div>
+        <ul class="exp-duties">
+          <li>Wrote articles, local area news, and NGO-related content for digital platforms</li>
+          <li>Created social media captions, post copy, and content for Instagram and Facebook</li>
+          <li>Ideated and assisted in producing reels and short-form video content</li>
+          <li>Proofread and edited all content before publishing to ensure accuracy</li>
+          <li>Managed posting schedules and maintained consistent channel activity</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-company">Nexara Media &amp; Communications · Mumbai</div>
+        <div class="exp-role">Junior Content<br/>Associate</div>
+        <ul class="exp-duties">
+          <li>Wrote and edited articles on lifestyle and general interest topics</li>
+          <li>Assisted in creating daily social media content including captions and post copy</li>
+          <li>Reviewed content for grammar, tone, and clarity before publishing</li>
+          <li>Worked with the team to meet content deadlines consistently</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section class="skills-section" id="skills">
+    <div class="section" style="max-width:100%; padding-left:3.5rem; padding-right:3.5rem;">
+      <div class="section-header reveal">
+        <span class="section-number" style="color:var(--sage-light)">02</span>
+        <h2 class="section-title" style="color:var(--cream)">Skills</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="skill-block">
+          <div class="skill-category">Writing</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Article Writing</span>
+            <span class="skill-tag">News Writing</span>
+            <span class="skill-tag">NGO Content</span>
+            <span class="skill-tag">Proofreading</span>
+            <span class="skill-tag">Copy Editing</span>
+            <span class="skill-tag">Short-form Copy</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-category">Social Media</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Caption Writing</span>
+            <span class="skill-tag">Reel Ideation</span>
+            <span class="skill-tag">Content Scheduling</span>
+            <span class="skill-tag">Post Creation</span>
+            <span class="skill-tag">Audience Engagement</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-category">Digital</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Digital Marketing</span>
+            <span class="skill-tag">Brand Communication</span>
+            <span class="skill-tag">Content Strategy</span>
+            <span class="skill-tag">Media Ethics</span>
+          </div>
+        </div>
+      </div>
+      <div class="tools-row reveal">
+        <div class="tool-pill">WordPress</div>
+        <div class="tool-pill">Canva</div>
+        <div class="tool-pill">MS Word</div>
+        <div class="tool-pill">Instagram</div>
+        <div class="tool-pill">Facebook</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <div class="section" id="education">
+    <div class="section-header reveal">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-left">
+        <div class="edu-degree-label">Degree</div>
+        <div class="edu-degree">Bachelor of Mass Media &amp; Communication</div>
+        <div class="edu-uni">University of Mumbai<br/>Mumbai, Maharashtra</div>
+      </div>
+      <div class="edu-right">
+        <div class="edu-courses-label">Coursework</div>
+        <div class="edu-courses">
+          <span class="edu-course">Media Writing</span>
+          <span class="edu-course">News Reporting</span>
+          <span class="edu-course">Brand Communication</span>
+          <span class="edu-course">Digital Marketing</span>
+          <span class="edu-course">Media Ethics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANGUAGES -->
+  <div class="section">
+    <div class="section-header reveal">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Languages</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="lang-grid reveal">
+      <div class="lang-card">
+        <div class="lang-name">English</div>
+        <div class="lang-level">Professional</div>
+        <div class="lang-bar"><div class="lang-fill" style="width:85%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Hindi</div>
+        <div class="lang-level">Native</div>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Urdu</div>
+        <div class="lang-level">Conversational</div>
+        <div class="lang-bar"><div class="lang-fill" style="width:55%"></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Uzma Mapari</div>
+  <div class="footer-cta">
+    <a href="mailto:mapariuzma85@gmail.com" class="footer-link">Get In Touch</a>
+    <a href="tel:+919820789330" class="footer-link">Call Me</a>
+  </div>
+  <div class="footer-copy">© 2025 Uzma Mapari · Mumbai · Open to Opportunities</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '6px'; cursor.style.height = '6px';
+      ring.style.width = '52px'; ring.style.height = '52px';
+      ring.style.borderColor = 'var(--accent)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px'; cursor.style.height = '10px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+      ring.style.borderColor = 'var(--sage)';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Language bar animation on scroll
+  const bars = document.querySelectorAll('.lang-fill');
+  const barIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'barGrow 1.2s ease forwards';
+        barIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  bars.forEach(b => barIO.observe(b));
+</script>
+</body>
+</html>
